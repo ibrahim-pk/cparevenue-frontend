@@ -1,11 +1,25 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import Public from "@/components/home/Public";
-import { Icon } from "@/components/home/icons";
+import { Icon, type IconName } from "@/components/home/icons";
 import { getSite, getTopOffers } from "@/lib/site";
 import { usd } from "@/lib/format";
 
 const unit = { CPL: "per lead", CPS: "per sale", CPA: "per action" } as const;
+const verticals = [
+  ["E-commerce", "Physical and digital products with sales-based payouts."],
+  ["Finance & Insurance", "High-value leads for quotes, cards and loans."],
+  ["Gaming & Apps", "Installs, sign-ups and in-app actions."],
+  ["Health & Wellness", "Lifestyle brands and subscriptions."],
+  ["Sweepstakes", "Simple entries with fast lead flow."],
+  ["Software & SaaS", "Trials and subscriptions from software brands."],
+];
+const platform: [IconName, string, string][] = [
+  ["link", "Tracking links", "A ready link for every offer. Add sub-IDs to see which source earns."],
+  ["code", "Server postbacks", "Advertisers confirm leads and sales server to server. No pixels to break."],
+  ["chart", "Live reports", "Clicks, conversions and earnings by day and by offer."],
+  ["shield", "Reviewed traffic", "Publishers, offers and every conversion are checked before money moves."],
+];
 
 const Tick = ({ children }: { children: ReactNode }) => (
   <li className="flex gap-3"><Icon name="tick" className="mt-0.5 h-5 w-5 shrink-0 text-brand-700" />{children}</li>
@@ -66,8 +80,25 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* publishers: text with the illustration */}
+      {/* verticals */}
       <section className="bg-white">
+        <div className="mx-auto max-w-6xl px-4 py-20">
+          <p className="kicker">Verticals</p>
+          <h2 className="mt-2 text-3xl font-bold tracking-tight text-slate-900">Pick the niche that fits your traffic</h2>
+          <p className="mt-3 text-slate-600">Browse offers by category once your account is approved.</p>
+          <div className="mt-10 grid gap-px overflow-hidden rounded-lg border border-slate-200 bg-slate-200 sm:grid-cols-2 lg:grid-cols-3">
+            {verticals.map(([t, d]) => (
+              <div key={t} className="bg-white p-6">
+                <h3 className="font-semibold text-slate-900">{t}</h3>
+                <p className="mt-1.5 text-sm text-slate-600">{d}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* publishers: text with the illustration */}
+      <section className="border-t border-slate-200 bg-white">
         <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-20 md:grid-cols-2">
           <div>
             <p className="kicker">For publishers</p>
@@ -80,7 +111,6 @@ export default async function Home() {
               <Tick>Tracking links with sub-IDs and daily reports</Tick>
               <Tick>Payouts by wire, PayPal or crypto</Tick>
             </ul>
-            <p className="mt-6 text-sm text-slate-500">Verticals: e-commerce, finance and insurance, gaming and apps, health and wellness, sweepstakes, software.</p>
             <Link href="/register" className="btn-primary mt-8 px-6 py-3">Sign up</Link>
           </div>
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -89,26 +119,20 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* advertisers */}
+      {/* platform */}
       <section className="border-t border-slate-200 bg-white">
-        <div className="mx-auto grid max-w-6xl gap-10 px-4 py-20 md:grid-cols-2 md:gap-12">
-          <div>
-            <p className="kicker">For advertisers</p>
-            <h2 className="mt-2 text-3xl font-bold tracking-tight text-slate-900">Pay only for results</h2>
-            <p className="mt-4 leading-relaxed text-slate-600">
-              You pay when a lead or sale happens, never for clicks. Publishers are vetted before they can promote you, and your own server confirms each conversion.
-            </p>
-            <Link href="/register-advertiser" className="btn-outline mt-8 px-6 py-3">Promote with us</Link>
-            <p className="mt-6 text-sm text-slate-600">
-              Agency or media-buying team? <Link href="/contact" className="font-semibold text-brand-700 hover:underline">Talk to us</Link>
-            </p>
+        <div className="mx-auto max-w-6xl px-4 py-20">
+          <p className="kicker">Platform</p>
+          <h2 className="mt-2 text-3xl font-bold tracking-tight text-slate-900">Everything you need to run campaigns</h2>
+          <div className="mt-10 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+            {platform.map(([i, t, d]) => (
+              <div key={t}>
+                <span className="grid h-10 w-10 place-items-center rounded-md border border-slate-200 text-brand-700"><Icon name={i} className="h-5 w-5" /></span>
+                <h3 className="mt-4 font-semibold text-slate-900">{t}</h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-slate-600">{d}</p>
+              </div>
+            ))}
           </div>
-          <ul className="space-y-4 self-center rounded-lg border border-slate-200 bg-slate-50 p-7 text-slate-700">
-            <Tick>Server-to-server postback, no pixels to break</Tick>
-            <Tick>Spend and conversions in your dashboard</Tick>
-            <Tick>Every offer reviewed before it goes live</Tick>
-            <Tick>Publishers vetted before they can promote you</Tick>
-          </ul>
         </div>
       </section>
 
@@ -129,6 +153,33 @@ export default async function Home() {
               </li>
             ))}
           </ol>
+        </div>
+      </section>
+
+      {/* not an affiliate: advertisers and agencies */}
+      <section className="border-t border-slate-200 bg-white">
+        <div className="mx-auto max-w-6xl px-4 py-20">
+          <h2 className="text-3xl font-bold tracking-tight text-slate-900">Not an affiliate?</h2>
+          <p className="mt-3 max-w-2xl text-slate-600">{site.siteName} also works with brands that want customers and with teams that bring traffic at scale.</p>
+          <div className="mt-10 grid gap-6 md:grid-cols-2">
+            <div className="flex flex-col rounded-lg border border-slate-200 p-7 sm:p-8">
+              <p className="kicker">For advertisers</p>
+              <h3 className="mt-2 text-2xl font-bold text-slate-900">I&apos;m an advertiser</h3>
+              <p className="mt-3 leading-relaxed text-slate-600">You pay when a lead or sale happens, never for clicks. Publishers are vetted before they can promote you, and your own server confirms each conversion.</p>
+              <ul className="mt-5 flex-1 space-y-3 text-sm text-slate-700">
+                <Tick>Server-to-server postback, no pixels to break</Tick>
+                <Tick>Spend and conversions in your dashboard</Tick>
+                <Tick>Every offer reviewed before it goes live</Tick>
+              </ul>
+              <Link href="/register-advertiser" className="btn-primary mt-8 self-start px-6 py-3">Promote with us</Link>
+            </div>
+            <div className="flex flex-col rounded-lg border border-slate-200 p-7 sm:p-8">
+              <p className="kicker">For agencies</p>
+              <h3 className="mt-2 text-2xl font-bold text-slate-900">I represent an agency or a media-buying team</h3>
+              <p className="mt-3 flex-1 leading-relaxed text-slate-600">Running traffic for several brands, or buying media at volume? Tell us what you need and we will work out the right setup with you, for your clients or for your own campaigns.</p>
+              <Link href="/contact" className="btn-outline mt-8 self-start px-6 py-3">Talk to us</Link>
+            </div>
+          </div>
         </div>
       </section>
 
