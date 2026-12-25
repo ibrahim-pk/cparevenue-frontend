@@ -30,7 +30,7 @@ export default function LoginForm({ name }: { name: string }) {
         <div className="form-card">
           <div className="form-head">
             <h1 className="text-2xl font-extrabold uppercase tracking-wide">Welcome back</h1>
-            <p className="mt-1 text-sm text-blue-100">Login to manage your campaigns</p>
+            <p className="mt-1 text-sm text-slate-500">Login to manage your campaigns</p>
           </div>
           <form onSubmit={submit} className="space-y-4 p-7">
             <label className="relative block">

@@ -56,7 +56,7 @@ export default function ApplyForm({ role, title, subtitle }: { role: "publisher"
     <div className="form-card mx-auto max-w-3xl">
       <div className="form-head">
         <h1 className="text-2xl font-extrabold">{title}</h1>
-        <p className="mt-1 text-sm text-blue-100">{subtitle}</p>
+        <p className="mt-1 text-sm text-slate-500">{subtitle}</p>
       </div>
 
       {done ? (
